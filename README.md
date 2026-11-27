@@ -1,108 +1,80 @@
-# SENTRA ULTRON
-### The Living Desktop Intelligence
+# SENTRA — Personal Intelligence
 
-**An AI companion with a voice, memory, and the ability to interact with your digital world.**
+A personal assistant interface built on the uploaded ULTRON orb source, with **Next.js**, **Three.js**, **MediaPipe** hand tracking, browser voice, and local notes/tasks.
 
-Sentra Ultron is an experimental personal AI assistant designed to transform the way humans interact with computers.
+> 🔮 The original holographic orb and gesture-tracking implementation are retained and adapted from the uploaded ULTRON source. SENTRA adds a local memory vault, task list, and basic browser voice commands. **[Read the write-up](https://sagartamang.com/projects/ultron)** or **[the X post](https://x.com/sagar_builds/status/2077277583646101921)**
 
-Instead of functioning as another conventional chatbot, Sentra aims to become an intelligent interface between the user and their digital environment.
+> 📱 **[Watch the demo on Instagram](https://www.instagram.com/p/DayJ17OTwvx/)**
 
-The vision is simple:
+![ULTRON orb UI](docs/screenshot.png)
 
-**You speak. It understands. It remembers context. It helps you act.**
+https://github.com/user-attachments/assets/91578a83-9a27-44e8-84b0-96defcfd7366
 
-## ✦ The Vision
+## Getting started
 
-Imagine having one intelligent assistant that can understand natural language, respond through voice, remember useful information from previous interactions, and help you navigate your computer.
+```bash
+npm install
+npm run dev
+```
 
-Sentra Ultron explores this possibility by bringing together conversational AI, contextual memory, voice technology, and desktop interaction.
+Open [http://localhost:3000](http://localhost:3000).
 
-## ⚡ Core Capabilities
+## Controls
 
-### 1. Conversational Intelligence
-- Natural-language interaction
-- AI-powered responses
-- Context-aware conversations
-- Voice-based communication
+### Mouse / touch
 
-### 2. Contextual Memory
-- Remember useful user preferences
-- Maintain conversation context
-- Retrieve relevant information
-- Build continuity across interactions
+| Input | Action |
+| --- | --- |
+| Drag | Spin the orb |
+| Scroll / pinch | Zoom in & out |
 
-### 3. Desktop Interaction
-- Open supported desktop applications
-- Execute permitted computer actions
-- Interpret natural-language commands
-- Connect conversations with practical workflows
+### Hand gestures (webcam)
 
-### 4. Visual Intelligence
-- Interactive holographic-inspired interface
-- Animated central orb
-- Webcam-based hand gesture interaction
-- Visual feedback and assistant states
+Click **GESTURES OFF** (or press `G`) and allow camera access, then:
 
-### 5. Personal Productivity
-- Organize tasks and projects
-- Assist with everyday workflows
-- Help retrieve stored information
-- Support learning and development
+| Gesture | Action |
+| --- | --- |
+| Pinch (thumb + index) one hand and move it | Spin the orb |
+| Pinch with **both** hands, spread apart / bring together | Zoom in / out |
 
-## 🧠 System Architecture
+### Keyboard
 
-Sentra is designed around five major layers:
+| Key | Action |
+| --- | --- |
+| `G` | Toggle hand gestures |
+| `R` | Reset the view |
+| `+` / `−` | Zoom in / out |
 
-1. **Interaction Layer** — Voice, text, gestures and visual interface.
-2. **Intelligence Layer** — Language understanding and AI reasoning.
-3. **Memory Layer** — Context storage and information retrieval.
-4. **Action Layer** — Controlled interaction with supported applications.
-5. **Experience Layer** — The visual identity and user experience.
+## How it works
 
-## 🛠️ Technology
+- **`lib/orbScene.ts`** — the Three.js scene: layered wireframe shells, a spiral
+  inner core, floating code-text sprites, orbiting debris, dust particles, scan
+  rings, and a bloom + chromatic-aberration post-processing stack.
+- **`lib/handTracker.ts`** — MediaPipe HandLandmarker running on the webcam
+  feed. Pinch detection with hysteresis: one pinched hand spins the orb, two
+  pinched hands zoom by spreading apart or together.
+- **`components/JarvisOrb.tsx`** — the HUD and glue between the scene, the
+  tracker, and your inputs.
 
-The exact technologies depend on the implementation.
+## License
 
-Potential technology areas include:
+MIT
 
-- Frontend engineering
-- Artificial Intelligence and LLM integration
-- Speech recognition and speech synthesis
-- Computer vision and hand tracking
-- Persistent storage and memory retrieval
-- Desktop application integration
 
-## 🔭 Future Research Directions
+## SENTRA additions
+- Memory vault and task list stored in browser `localStorage`.
+- Browser speech recognition and speech synthesis (browser support varies).
+- Commands: "remember that ...", "what do you remember?", "what are my tasks?"
+- Notes/tasks are local to this browser profile; they do not sync to another device.
+- No realtime AI model or Android control is included in this build. Those require a secure backend and an explicitly paired Android companion.
 
-- Long-term contextual memory
-- Retrieval-Augmented Generation (RAG)
-- Multimodal AI interaction
-- Local and privacy-conscious AI processing
-- Intelligent task orchestration
-- Adaptive personal assistance
+## Run
+Requires Node.js 20.9+ and npm:
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000. Use the `GESTURES OFF` button to enable webcam hand tracking. Camera access requires localhost or HTTPS and your permission.
 
-## 🎯 Project Philosophy
-
-Sentra is not intended to be just another chatbot.
-
-It is an exploration of a different human-computer interaction model: a computer that can understand what people mean, maintain useful context, and assist with actions rather than simply returning information.
-
-## 👩‍💻 Creator
-
-**Srijani Bhandari**
-
-BTech Computer Science and Engineering (AI/ML)
-
-Interests: Artificial Intelligence, Computer Science, Human-Computer Interaction, intelligent systems and research.
-
-## 📌 Project Status
-
-Experimental — actively evolving.
-
-Features and integrations are subject to development and testing.
-
----
-
-*One interface. One intelligence. A more connected digital world.*
-
-**SENTRA ULTRON — Beyond Conversation. Into Interaction.**
+## Attribution
+The original orb and hand-tracking files are derived from the ULTRON source provided by the user. The upstream MIT license is retained in `LICENSE`. SENTRA additions are provided alongside the original source.
